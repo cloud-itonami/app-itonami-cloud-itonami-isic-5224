@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5224",
+  "ontologySha256": "5901fa8a789a4d0c6f7e19d7c532fa8e7e5a1710fc0ab7f2e759dde69ec15e79",
+  "ontologyMetadataSha256": "bdab1bcd89facd87f6d8d701fe8b11e2df0f8687618f728919aae7f57a8319a1",
+  "sdkTreeSha256": "612e427df8bb1b21fc0d9a31bf6d1982067e34ce9b2c713f9c9fa511a670457d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8d96fe99040c296382408c2e485133b0a977afec5dcf0900f387fa13843723d9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c4af8d83834c3a59eba9e4546afb5748726c245fd461d556acc710501f81d1a6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fc61d97a19bebf722a0f4919a10b4d08a7351420f80ffaf122f42dbf099966d3"
+    },
+    {
+      "path": "sdk/ontology/actions/flagLoadSafetyViolation.ts",
+      "sha256": "6b9fcd41808ad3781ea1501bca4fdf5aaae1aae22e307eadcef05f116cfd5f38"
+    },
+    {
+      "path": "sdk/ontology/actions/issueSafetyScope.ts",
+      "sha256": "ba933acfb0e32192e3d57bc1d618f5c73d14b64af15fa9c5d79801e18b2579a5"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileConsignmentBooking.ts",
+      "sha256": "38462f245a6b6102b612dba33aecd2d0316d005d1ed25ad4ee6a00ae99c44a49"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentMaintenance.ts",
+      "sha256": "95d435f879b5ad047f48b7269806628d7d0b18a24742cc7551d315f544d328fa"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyOperatorIdentity.ts",
+      "sha256": "5f60591df719f953ed4357c5a48faff7a202e6c132817c928e0df2c0d6a55a17"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b109b102fa2271ed4ef9936184b047c9827e90cb74a3bc416f0b93fe639d1d61"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "05a61dfb5e61e1fdf419096eab7f67a4f25cba740d02d0fc295337dfeed911a9"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsignmentBooking.ts",
+      "sha256": "3f691717beac3cce1707e94178df383e9ae5f7afcaa2b4272afbcffea63cc2d2"
+    },
+    {
+      "path": "sdk/ontology/objects/GantryCraneOperation.ts",
+      "sha256": "adb675c5cf6e6e813a2acf05059352b728f9f365a974a8a7825e97b7af155ad9"
+    },
+    {
+      "path": "sdk/ontology/objects/HandlingEquipmentRegistry.ts",
+      "sha256": "dff099976ac658d1d722ab7325c16ebd46db513d8d5687a0ace471b1021c4149"
+    },
+    {
+      "path": "sdk/ontology/objects/LoadSafetyViolation.ts",
+      "sha256": "d315516dee1f9ade022bce25126f6a0dbc39d56b22ed48fc49b28ffb1f7a61c6"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorIdentityRecord.ts",
+      "sha256": "adc8362336c8694b73573400a6d24bd2a6cdde925afd11f21e68bcc87253e352"
+    },
+    {
+      "path": "sdk/ontology/objects/TerminalSafetyScope.ts",
+      "sha256": "0140a5486e5e1ba728f41292f85ac09fda3c29c465fcdb4959bd668e11ba84c6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

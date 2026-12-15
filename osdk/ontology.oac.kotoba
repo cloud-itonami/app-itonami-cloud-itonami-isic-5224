@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5224
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitycargohandling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5224")
+  (:iri-base "https://itonami.cloud/ns/community-cargo-handling#")
+
+  (class :community-cargo-handling/TerminalSafetyScope
+    (:extends [:kotoba/Resource])
+    (:implements [:community-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :community-cargo-handling/scopeId)
+    (:required [:community-cargo-handling/scopeId :community-cargo-handling/zoneCode :community-cargo-handling/certificationLevel :community-cargo-handling/maxWeightTonnes :community-cargo-handling/hazmatPermitted :community-cargo-handling/issuedAt :community-cargo-handling/revokedAt])
+    (:invariant "No gantry-crane operation may proceed under a revoked or expired TerminalSafetyScope; the governor blocks any operation whose governing scop")
+    (:meaning "Governor"))
+
+  (class :community-cargo-handling/GantryCraneOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:community-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :community-cargo-handling/operationId)
+    (:required [:community-cargo-handling/operationId :community-cargo-handling/craneId :community-cargo-handling/operatorBadgeId :community-cargo-handling/phase :community-cargo-handling/loadWeightTonnes :community-cargo-handling/startedAt :community-cargo-handling/completedAt :community-cargo-handling/scopeId :community-cargo-handling/bookingId :community-cargo-handling/equipmentId :community-cargo-handling/operatorId])
+    (:invariant "Every LoadSafetyViolation must be acknowledged by the cargo-handling governor within 24 hours of detection; unacknowledged violations escala")
+    (:meaning "AuditLedger"))
+
+  (class :community-cargo-handling/ConsignmentBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:community-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :community-cargo-handling/bookingId)
+    (:required [:community-cargo-handling/bookingId :community-cargo-handling/shipperCode :community-cargo-handling/consigneeCode :community-cargo-handling/cargoDescription :community-cargo-handling/scheduledWindowStart :community-cargo-handling/scheduledWindowEnd :community-cargo-handling/reconciled])
+    (:invariant "HandlingEquipmentRegistry entries with expired certificationExpiry must be marked non-operational before any GantryCraneOperation can refere")
+    (:meaning "ComplianceMonitor"))
+
+  (class :community-cargo-handling/LoadSafetyViolation
+    (:extends [:kotoba/Resource])
+    (:implements [:community-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :community-cargo-handling/violationId)
+    (:required [:community-cargo-handling/violationId :community-cargo-handling/severity :community-cargo-handling/violationType :community-cargo-handling/detectedAt :community-cargo-handling/resolvedAt :community-cargo-handling/governorAcknowledged :community-cargo-handling/operationId])
+    (:invariant "An OperatorIdentityRecord may only be assigned to a GantryCraneOperation if the operator's certificationTier meets or exceeds the governing")
+    (:meaning "AccessControl"))
+
+  (class :community-cargo-handling/HandlingEquipmentRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :community-cargo-handling/equipmentId)
+    (:required [:community-cargo-handling/equipmentId :community-cargo-handling/equipmentType :community-cargo-handling/lastMaintenanceAt :community-cargo-handling/nextInspectionDue :community-cargo-handling/operational :community-cargo-handling/certificationExpiry])
+    (:invariant "A ConsignmentBooking cannot be marked reconciled unless all associated GantryCraneOperations have completed and no unresolved LoadSafetyViol")
+    (:meaning "WorkflowGate"))
+
+  (class :community-cargo-handling/OperatorIdentityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :community-cargo-handling/operatorId)
+    (:required [:community-cargo-handling/operatorId :community-cargo-handling/badgeId :community-cargo-handling/certificationTier :community-cargo-handling/authorizedScopeCount :community-cargo-handling/lastVerifiedAt :community-cargo-handling/active])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An identity record for a qualified cargo-handling operator, tracking certification status and scope authorizations."))
+
+  (relation :community-cargo-handling/scopeGovernsOperation
+    (:from :community-cargo-handling/TerminalSafetyScope)
+    (:to :community-cargo-handling/GantryCraneOperation)
+    (:foreign-key :community-cargo-handling/scopeId))
+
+  (relation :community-cargo-handling/bookingTriggersOperation
+    (:from :community-cargo-handling/ConsignmentBooking)
+    (:to :community-cargo-handling/GantryCraneOperation)
+    (:foreign-key :community-cargo-handling/bookingId))
+
+  (relation :community-cargo-handling/operationYieldsViolation
+    (:from :community-cargo-handling/GantryCraneOperation)
+    (:to :community-cargo-handling/LoadSafetyViolation)
+    (:foreign-key :community-cargo-handling/operationId))
+
+  (relation :community-cargo-handling/equipmentUsedInOperation
+    (:from :community-cargo-handling/HandlingEquipmentRegistry)
+    (:to :community-cargo-handling/GantryCraneOperation)
+    (:foreign-key :community-cargo-handling/equipmentId))
+
+  (relation :community-cargo-handling/operatorAssignedToOperation
+    (:from :community-cargo-handling/OperatorIdentityRecord)
+    (:to :community-cargo-handling/GantryCraneOperation)
+    (:foreign-key :community-cargo-handling/operatorId))
+
+  (action :community-cargo-handling/issue-safety-scope
+    (:target :community-cargo-handling/TerminalSafetyScope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a new terminal safety scope for a designated zone, setting weight limits, hazmat permissions, and certification level."))
+
+  (action :community-cargo-handling/flag-load-safety-violation
+    (:target :community-cargo-handling/LoadSafetyViolation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a safety violation record when weight-limit exceedance, hazmat segregation failure, or securing deficiency is detected during handling."))
+
+  (action :community-cargo-handling/reconcile-consignment-booking
+    (:target :community-cargo-handling/ConsignmentBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a consignment booking as reconciled after cargo has been loaded or unloaded and manifest verified."))
+
+  (action :community-cargo-handling/schedule-equipment-maintenance
+    (:target :community-cargo-handling/HandlingEquipmentRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the maintenance schedule for a handling equipment entry, recording last maintenance and setting next inspection due date."))
+
+  (action :community-cargo-handling/verify-operator-identity
+    (:target :community-cargo-handling/OperatorIdentityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify a qualified operator's identity and certification status, updating the last verification timestamp."))
+
+)
