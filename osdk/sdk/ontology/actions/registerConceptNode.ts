@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace reconcileConsignmentBooking {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookingId: {
-      displayName: 'BookingId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    cargoDescription: {
-      displayName: 'CargoDescription';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consigneeCode: {
-      displayName: 'ConsigneeCode';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,28 +59,34 @@ export namespace reconcileConsignmentBooking {
       nullable: false;
       type: 'string';
     };
-    reconciled: {
-      displayName: 'Reconciled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    scheduledWindowEnd: {
-      displayName: 'ScheduledWindowEnd';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    scheduledWindowStart: {
-      displayName: 'ScheduledWindowStart';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    shipperCode: {
-      displayName: 'ShipperCode';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,14 +104,16 @@ export namespace reconcileConsignmentBooking {
   };
 
   /**
-   * Mark a consignment booking as reconciled after cargo has been loaded or unloaded and manifest verified.
+   * Deterministically register a ISIC-5224 concept node from the official codebook.
    */
   export interface Params {
-    readonly bookingId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly cargoDescription: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly consigneeCode: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +123,15 @@ export namespace reconcileConsignmentBooking {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reconciled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly scheduledWindowEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledWindowStart?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shipperCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace reconcileConsignmentBooking {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a consignment booking as reconciled after cargo has been loaded or unloaded and manifest verified.
+     * Deterministically register a ISIC-5224 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: reconcileConsignmentBooking.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<reconcileConsignmentBooking.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a consignment booking as reconciled after cargo has been loaded or unloaded and manifest verified.
+ * Deterministically register a ISIC-5224 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bookingId
- * @param {ActionParam.PrimitiveType<"string">} cargoDescription
- * @param {ActionParam.PrimitiveType<"string">} consigneeCode
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [reconciled]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledWindowEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledWindowStart]
- * @param {ActionParam.PrimitiveType<"string">} shipperCode
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface reconcileConsignmentBooking extends ActionDefinition<reconcileConsignmentBooking.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'reconcileConsignmentBooking';
-    description: 'Mark a consignment booking as reconciled after cargo has been loaded or unloaded and manifest verified.';
-    displayName: 'Reconcile Consignment Booking';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-5224 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ConsignmentBooking: {
+      Isic5224ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: reconcileConsignmentBooking.ParamsDefinition;
-    rid: 'ri.action.reconcile-consignment-booking';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'reconcile-consignment-booking';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: reconcileConsignmentBooking.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'reconcileConsignmentBooking';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'reconcile-consignment-booking';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const reconcileConsignmentBooking: reconcileConsignmentBooking = {
-  apiName: 'reconcileConsignmentBooking',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'reconcile-consignment-booking',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

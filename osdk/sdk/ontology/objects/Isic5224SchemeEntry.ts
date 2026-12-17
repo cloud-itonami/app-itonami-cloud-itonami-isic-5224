@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GantryCraneOperation } from './GantryCraneOperation.js';
+import type { Isic5224ConceptNode } from './Isic5224ConceptNode.js';
+import type { Isic5224Receipt } from './Isic5224Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConsignmentBooking {
+export namespace Isic5224SchemeEntry {
   export type PropertyKeys =
-    | 'bookingId'
-    | 'cargoDescription'
-    | 'consigneeCode'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reconciled'
-    | 'scheduledWindowEnd'
-    | 'scheduledWindowStart'
-    | 'shipperCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly triggeredOperations: GantryCraneOperation.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic5224ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic5224Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly bookingId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CargoDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cargoDescription: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsigneeCode'
+     *   display name: 'CodebookDigest'
      */
-    readonly consigneeCode: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +88,33 @@ export namespace ConsignmentBooking {
     /**
      *   property status: active
      *
-     *   display name: 'Reconciled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reconciled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledWindowEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledWindowEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledWindowStart'
+     *   display name: 'RevisionLabel'
      */
-    readonly scheduledWindowStart: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipperCode'
+     *   display name: 'SchemeCode'
      */
-    readonly shipperCode: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace ConsignmentBooking {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConsignmentBooking, ConsignmentBooking.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5224SchemeEntry, Isic5224SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsignmentBooking.Props = keyof ConsignmentBooking.Props,
-  > = $Osdk.Instance<ConsignmentBooking, OPTIONS, K>;
+    K extends keyof Isic5224SchemeEntry.Props = keyof Isic5224SchemeEntry.Props,
+  > = $Osdk.Instance<Isic5224SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsignmentBooking.Props = keyof ConsignmentBooking.Props,
+    K extends keyof Isic5224SchemeEntry.Props = keyof Isic5224SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConsignmentBooking extends $ObjectTypeDefinition {
+export interface Isic5224SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConsignmentBooking';
-  primaryKeyApiName: 'bookingId';
+  apiName: 'Isic5224SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConsignmentBooking.ObjectSet;
-    props: ConsignmentBooking.Props;
-    linksType: ConsignmentBooking.Links;
-    strictProps: ConsignmentBooking.StrictProps;
-    requiredProps: 'bookingId';
-    apiName: 'ConsignmentBooking';
-    description: 'A booking record for cargo consignment at a terminal, linking shipper, consignee, and scheduled handling window.';
-    displayName: 'Consignment Booking';
+    objectSet: Isic5224SchemeEntry.ObjectSet;
+    props: Isic5224SchemeEntry.Props;
+    linksType: Isic5224SchemeEntry.Links;
+    strictProps: Isic5224SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic5224SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-5224).';
+    displayName: 'ISIC-5224 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +166,39 @@ export interface ConsignmentBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      triggeredOperations: $ObjectMetadata.Link<GantryCraneOperation, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic5224ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic5224Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bookingId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalParentScheme'
        */
-      bookingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CargoDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      cargoDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsigneeCode'
+       *   display name: 'CodebookDigest'
        */
-      consigneeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +226,33 @@ export interface ConsignmentBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Reconciled'
+       *   display name: 'OntologyVerificationState'
        */
-      reconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledWindowEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledWindowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledWindowStart'
+       *   display name: 'RevisionLabel'
        */
-      scheduledWindowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipperCode'
+       *   display name: 'SchemeCode'
        */
-      shipperCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface ConsignmentBooking extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ConsignmentBooking';
+    rid: 'ri.Isic5224SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'bookingId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConsignmentBooking = {
+export const Isic5224SchemeEntry = {
   type: 'object',
-  apiName: 'ConsignmentBooking',
+  apiName: 'Isic5224SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bookingId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConsignmentBooking',
+    rid: 'ri.Isic5224SchemeEntry',
   },
-} satisfies ConsignmentBooking & { internalDoNotUseMetadata: { rid: string } } as ConsignmentBooking;
+} satisfies Isic5224SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic5224SchemeEntry;

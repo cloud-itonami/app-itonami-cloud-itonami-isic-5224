@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GantryCraneOperation } from './GantryCraneOperation.js';
+import type { Isic5224ConceptNode } from './Isic5224ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TerminalSafetyScope {
+export namespace Isic5224CrosswalkEdge {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazmatPermitted'
-    | 'issuedAt'
-    | 'maxWeightTonnes'
-    | 'revokedAt'
-    | 'scopeId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'zoneCode';
+    | 'validationDigest';
 
   export interface Links {
-    readonly governedOperations: GantryCraneOperation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5224ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,33 +82,33 @@ export namespace TerminalSafetyScope {
     /**
      *   property status: active
      *
-     *   display name: 'HazmatPermitted'
+     *   display name: 'MappingRelation'
      */
-    readonly hazmatPermitted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxWeightTonnes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxWeightTonnes: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevokedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly revokedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly scopeId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,44 +121,38 @@ export namespace TerminalSafetyScope {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ZoneCode'
-     */
-    readonly zoneCode: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TerminalSafetyScope, TerminalSafetyScope.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5224CrosswalkEdge, Isic5224CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TerminalSafetyScope.Props = keyof TerminalSafetyScope.Props,
-  > = $Osdk.Instance<TerminalSafetyScope, OPTIONS, K>;
+    K extends keyof Isic5224CrosswalkEdge.Props = keyof Isic5224CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5224CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TerminalSafetyScope.Props = keyof TerminalSafetyScope.Props,
+    K extends keyof Isic5224CrosswalkEdge.Props = keyof Isic5224CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TerminalSafetyScope extends $ObjectTypeDefinition {
+export interface Isic5224CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TerminalSafetyScope';
-  primaryKeyApiName: 'scopeId';
+  apiName: 'Isic5224CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TerminalSafetyScope.ObjectSet;
-    props: TerminalSafetyScope.Props;
-    linksType: TerminalSafetyScope.Links;
-    strictProps: TerminalSafetyScope.StrictProps;
-    requiredProps: 'scopeId';
-    apiName: 'TerminalSafetyScope';
-    description: 'A certified safety scope governing which cargo types, weight limits, and handling procedures are permitted at a specific terminal zone.';
-    displayName: 'Terminal Safety Scope';
+    objectSet: Isic5224CrosswalkEdge.ObjectSet;
+    props: Isic5224CrosswalkEdge.Props;
+    linksType: Isic5224CrosswalkEdge.Links;
+    strictProps: Isic5224CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5224CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5224 concepts to external registries.';
+    displayName: 'ISIC-5224 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface TerminalSafetyScope extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedOperations: $ObjectMetadata.Link<GantryCraneOperation, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5224ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scopeId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +217,33 @@ export interface TerminalSafetyScope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazmatPermitted'
+       *   display name: 'MappingRelation'
        */
-      hazmatPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxWeightTonnes'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxWeightTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevokedAt'
+       *   display name: 'TargetConceptCode'
        */
-      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeId'
+       *   display name: 'TargetSchemeCode'
        */
-      scopeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,28 +256,22 @@ export interface TerminalSafetyScope extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ZoneCode'
-       */
-      zoneCode: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TerminalSafetyScope';
+    rid: 'ri.Isic5224CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'scopeId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TerminalSafetyScope = {
+export const Isic5224CrosswalkEdge = {
   type: 'object',
-  apiName: 'TerminalSafetyScope',
+  apiName: 'Isic5224CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scopeId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TerminalSafetyScope',
+    rid: 'ri.Isic5224CrosswalkEdge',
   },
-} satisfies TerminalSafetyScope & { internalDoNotUseMetadata: { rid: string } } as TerminalSafetyScope;
+} satisfies Isic5224CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5224CrosswalkEdge;

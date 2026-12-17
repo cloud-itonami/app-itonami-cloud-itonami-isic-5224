@@ -1,6 +1,6 @@
-export { ConsignmentBooking } from './objects/ConsignmentBooking.js';
-export { GantryCraneOperation } from './objects/GantryCraneOperation.js';
-export { HandlingEquipmentRegistry } from './objects/HandlingEquipmentRegistry.js';
-export { LoadSafetyViolation } from './objects/LoadSafetyViolation.js';
-export { OperatorIdentityRecord } from './objects/OperatorIdentityRecord.js';
-export { TerminalSafetyScope } from './objects/TerminalSafetyScope.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic5224ConceptNode } from './objects/Isic5224ConceptNode.js';
+export { Isic5224CrosswalkEdge } from './objects/Isic5224CrosswalkEdge.js';
+export { Isic5224Receipt } from './objects/Isic5224Receipt.js';
+export { Isic5224SchemeEntry } from './objects/Isic5224SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
